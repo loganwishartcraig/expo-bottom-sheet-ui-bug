@@ -1,20 +1,24 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from "react";
+import { Host, BottomSheet, Button, Text, VStack } from "@expo/ui/swift-ui";
+import { View } from "react-native";
 
-export default function App() {
+export default function BasicBottomSheetExample() {
+  const [isPresented, setIsPresented] = useState(false);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+    <View style={{ flex: 1, borderWidth: 5, borderColor: "red" }}>
+      <Host style={{ flex: 1 }}>
+        <VStack>
+          <Button label="Open Sheet" onPress={() => setIsPresented(true)} />
+          <BottomSheet
+            fitToContents
+            isPresented={isPresented}
+            onIsPresentedChange={setIsPresented}
+          >
+            <Text>Hello, world!</Text>
+          </BottomSheet>
+        </VStack>
+      </Host>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
